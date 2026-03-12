@@ -801,8 +801,8 @@ input:focus{
 **************************PÁGINA DE GALERIA **********************************/
 
 .container-galeria{
-    width: 100%;
-    margin-top: 180px;
+    width: 90%;
+    margin: 200px auto;
     display: flex;
     flex-direction: column;
     gap: 100px;
@@ -818,12 +818,16 @@ input:focus{
     
 }
 
+.galeria{
+    margin-left: 50px;
+}
+
 
 
 .image{
-    height: 10rem;
-    width: 12rem;
-    margin: 1.2rem;
+    height: 15rem;
+    width: 17rem;
+    margin: 0.8rem;
     border: 1px solid #000;
     object-fit: fill;
 
@@ -899,6 +903,7 @@ footer{
     justify-content: space-evenly;  
 
 }
+
 
 
 
