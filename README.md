@@ -1,1 +1,1 @@
-https://github.com/Amanda-Barraza/Mi-pagina-como-programadora-main.git
+https://github.com/Amanda-Barraza/Mi-pagina-web-con-JScript.git
