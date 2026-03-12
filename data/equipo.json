@@ -1,0 +1,81 @@
+
+[
+    {   
+        "managers": "Front-End",
+        "users": [
+
+            {
+             "name": "Diego",         
+             "surnames": ["Hernández", "Martínez"],
+             "specialties": ["HTML", "CSS"]
+            },
+
+            {
+             "name": "Miguel",  
+             "surnames": ["Sánchez", "Barrientos"],              
+             "specialties": ["HTML", "CSS"]
+                    
+            }
+
+        ]
+    },
+        
+
+    {
+        "managers": "Back-End",
+        "users": [
+            {
+                "name": "Tomás",
+                "surnames": ["Cruz", "Jiménez"],
+                "specialties": ["JScript", "Phyton", "NodeJS"]
+            },
+
+            {
+                "name": "Natalia",
+                "surnames" : ["Martínez", "Caballero"],
+                "specialties": ["PHP", "JScript"]
+            }
+
+        ]
+    },
+
+    {
+        "managers": "Seo",
+        "users": [
+            {
+                "name": "Inmaculada",
+                "surnames": ["Heredia", "Povedano"],
+                "specialties": ["Google Analytics"]
+            },
+
+            {
+                "name": "Ángel",
+                "surnames": ["Serrano", "Quevedo"],
+                "specialties": ["Google Analytics"]
+            }
+
+        ]
+    },
+
+    {
+        "managers": "Sem",
+        "users": [
+            {
+                "name": "Marina",
+                "surnames": ["Ceballo", "Ruíz"],
+                "specialties": ["Marketing Digital"]
+            },
+
+            {
+                "name": "Carlos",
+                "surnames": ["Divas", "Herrera"],
+                "specialties": ["Marketing Digital"]
+            }
+
+        ]
+    }
+]
+
+       
+
+    

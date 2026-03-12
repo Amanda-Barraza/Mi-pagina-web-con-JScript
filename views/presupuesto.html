@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang= "es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+
+    <header>
+        <div class="navbar" >
+
+            <div class="logoEmpresa">
+                <img src = "../assets/img/logo.jpeg" alt= "logo de la empresa" width="210" height ="184">
+            </div>
+
+            <nav class="links-navbar">                      
+                      
+                <a href = "../index.html" class="inactivo " title="inicio"> Inicio</a>
+                <a href = "contacto.html" class="inactivo" title="contacto">Contacto</a> 
+                <a href= "#" class="activo" title="presupuesto" >Presupuesto</a>
+                <a href="galeria.html" class="inactivo " title="galeria ">Galeria</a>
+            </nav>
+
+        </div>        
+       
+    </header>
+
+
+    <main>
+        <div class="container-form">
+        
+
+            <h2>Contacta Con Nosotros</h2>            
+
+            <div class= "formulario-container" >             
+                
+
+                <form class= "form" id="formulario"  action="php" method="get" >
+
+                    <div class= "input-contenedor">
+
+                        <label for= "nombre" class="negrita"> Nombre: </label>
+                        <input type = "text" id= "nombre" name= "nombre">
+                        <span class= "error" id= "nombreError"></span>
+
+                    </div>
+
+                    <div class="input-contenedor">
+
+                        <label for= "apellidos" class="negrita">Apellidos:</label>
+                        <input type= "text" id= "apellidos" name= "apellidos" >
+                        <span class= "error" id= "apellidosError"></span>
+
+                    </div>
+
+                    <div class="input-contenedor">
+
+                        <label for= "telefono" class="negrita"> Teléfono: </label>
+                        <input type = "tel" id= "telefono" name= "telefono">
+                        <span class= "error" id= "telefonoError"></span>
+                    </div>    
+
+                    <div class ="input-contenedor">
+
+                        <label for= "email" class="negrita">Email:</label>
+                        <input type= "email" id = "email" name="email">
+                        <span class= "error" id= "emailError"></span>
+
+                    </div>
+                     
+
+                    <div class="inputPresupuesto">
+                        <label for="producto" class="negrita producto">Selecciona las opciones que desea agregar al servicio</label>                    
+                        <select id="producto" name="producto" size="1">
+                            <option value = "0" >Elige una de nuestras tarifas adicionales</option>
+                            <option value= "Producto 1:800" >Producto 1 (800€)</option >
+                            <option  value= "Producto 2:1000" >Producto 2 (1.000€)</option>
+                            <option value = "Producto 3:1200" >Producto 3 (1.200€)</option >
+                            <option value= "Producto 4:1400" >Producto 4(1.400)</option >    
+                        
+                        </select>      
+                        <span class="error" id="productoError"></span>             
+                    </div>                  
+
+                    
+                    <div class="inputPresupuesto">
+
+                        <label for= "plazo" class="negrita"> Indica un plazo de entrega entre 15 y 120 dias:  </label>
+                        <input id="plazo" type = "number" min= "15" max= "120">
+                        <span class="error" id="errorPlazoEntrega"></span>                 
+                            
+
+                    </div>
+
+                    <div class="inputPresupuesto extras">
+
+                        <h3>Si lo desea, puede añadir alguno de los extras recomendados para garantizar un mayor rendimiento:</h3>
+                  
+                        <label for= "seo">
+                            <input id="seo" type="checkbox" name ="optionsExtras" value = "SEO:500">
+                            SEO Internacional
+                        </label>                       
+                                               
+                        <label for="datosAlmacenados"> 
+                            <input id="datosAlmacenados" type="checkbox" name="optionsExtras" value="Datos almacenados:400"> 
+                            Almacenamiento de datos sobre la interaccion de los usuarios  
+                        </label>
+
+                        <label for="programacionCitas">
+                            <input id="programacionCitas" type="checkbox" name="optionsExtras" value ="Programacion de citas:300">                       
+                            Recogida de citas directas a tu dispositivo de interés
+                        </label>               
+                            
+    
+                    </div>
+
+                    <!--****PRESUPUESTO QUE SE VA A MOSTRAR SEGUN LOS CAMBIOS DEL FORMULARIO****-->
+                    <div class="presupuestoContainer" id="presupuestoContainer">
+
+                        <h3> PRESUPUESTO </h3>
+
+                        <div class = "contenedorPresupuesto productoPresupuesto">
+
+                            <h4> DATOS DEL PRODUCTO: </h4>
+                            <div class="productoPresupuesto">
+
+                                <p id="contenidoProducto">No hay producto seleccionado</p>
+                                <p id="contenidoPrecio">0</p>
+
+                            </div>                   
+
+                        </div>
+
+                        <div class = "contenedorPresupuesto" id="contenedorPlazo">
+
+                            <h4> PLAZO DE ENTREGA: </h4>
+
+                            <div class="entregaPresupuesto">
+
+                                <p id="contenidoPlazo">  </p>   
+
+                            </div>                     
+
+                        </div>  
+
+
+                        <div class = "contenedorPresupuesto " id="contenedorDescuento">
+    
+                            <h4> DESCUENTO APLICADO </h4>
+
+                            <div class="descuentoPresupuesto">
+
+                                <p id="contenidoPorcentaje">   </p>
+                                <p id="contenidoDescuento"> - </p> 
+
+                            </div>          
+                       
+                        </div>                    
+
+                        <div class =" productoDescPresupuesto" id="contenidoDescuentoTotal">
+
+                            <p id= "contenidoProductoDescuento">   </p>
+
+                        </div>
+
+
+
+                        <div class="contenedorPresupuesto">
+                            <h4>Extras seleccionados:</h4>
+
+                            <div class="extrasPresupuesto" id="extrasPresupuesto">
+
+                                <div id="nombreExtras" class="nombreExtras">
+                                
+
+                                </div>
+
+                                <div id="precioExtras" class="precioExtras">
+
+                                </div>
+
+
+                            </div>
+
+                            <div class="sumaExtras" id="sumaExtras">
+
+                              <!--CONTENEDOR PARA LA SUMA DE LOS EXTRAS SELECCIONADOS QUE SE ENCUENTRAN DENTRO DEL ARRAY -->
+
+                            </div>
+
+                        </div>
+
+                    </div>    
+
+                    <div class="precioFinal">
+                        <p class="negrita">Precio Final: </p>
+                        <p id="precioFinal"> </p>
+                    
+                        <!--CONTENEDOR DONDE SE MOSTRARA EL PRECIO FINAL -->
+                    </div>   
+
+
+
+                    <div class="inputPresupuesto" id="condLegales">
+
+                        <label for="condicionesLegales" class="negrita">Acepta nuestra privacidad y politica de datos.</label> 
+                        <input type="checkbox" id="condicionesLegales">
+                        <span class="error" id="errorCondiciones"></span>
+
+                    </div>         
+
+                    <div class="button-contenedor">
+
+                        <button type="submit" id="enviarForm">Enviar</button>
+                        <button type="reset" id="borrarForm">Borrar</button>
+
+                    </div>    
+
+                </form>
+              
+            </div>   
+        </div>             
+
+
+    </main>
+
+
+
+    <footer>
+        <div class="redes-sociales">
+
+            <div class="logo">
+                
+                <a href="https://www.instagram.com/">
+                    <img src="../assets/img/img-footer/logo-instagram.png" alt="logotipo del instagram" height="332" width="340">
+                </a>
+                <p>nombreEmpresa@instagram.com</p>
+            </div>
+
+            <div class="logo">
+                
+                <a href="https://www.twitter.com/">
+                    <img src="../assets/img/img-footer/logo-twitter.png" alt="logotipo del twitter" height="257" width="258">
+                </a>
+                <p>nombreEmpresa@twitter.com</p>
+            </div>
+
+            <div class="logo">
+                
+                <a href="https://www.tiktok.com/">
+                    <img src="../assets/img/img-footer/logo-tiktok.png" alt="logotipo del tiktok" height="391" width="392">
+                </a>
+                <p>nombreEmpresa@tiktok.com</p>
+            </div>
+  
+        </div>
+
+        <div class="info-footer">
+            
+            <p>Avenida El Parador, Residencial Costa del Oro, Bloque 2, local 2</p> 
+            <p>Torrox Costa, Malaga C.P: 29770</p>     
+            <p>Al navegar aceptas que tus cookies sean utilizadas.</p>
+        
+        </div>      
+
+    </footer>
+    
+    <script src= "../js/validacionDeFormulario.js"></script>
+    <script src = "../js/presupuesto.js"></script>
+    
+        
+
+</body>    
+
+
+</html>
+
+
+
+
+     

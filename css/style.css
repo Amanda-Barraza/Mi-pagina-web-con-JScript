@@ -1,0 +1,904 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing:border-box;
+}
+
+
+/* COLORES POR VARIABLES USADOS EN TODA LA PÁGINA Web.*/
+
+:root {
+
+  --fondo-contenedor:rgb(71, 72, 133) ;
+  --fondo-body: rgb(151, 151, 221) ;
+  --box-shadow: rgb(61, 3, 58);
+
+  
+}
+
+/************************************************************************************************************************
+*****************************************MIS ESTILOS AL HACER SCROLL****************************************************
+*************************************************************************************************************************/
+
+
+/*ELEMENTOS QUE APARECEN DESDE ABAJO HACIA ARRIBA*/
+
+.tituloTop{
+    transform: translateY(50px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.tituloTop.scroll{
+    transform: translateY(0);
+    opacity: 1;
+}
+
+
+/*ELEMENTOS QUE APARECEN POR LA DERECHA*/
+
+.right{
+    transform: translateX(50px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.right.scroll{
+    transform: translateX(0);
+    opacity: 1;
+    
+}
+
+/*ELEMENTOS QUE APARECEN POR LA IZQUIERA*/
+
+.left{
+    transform: translateX(-50px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.left.scroll{
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/*ELEMENTOS QUE AUMENTAN SU TAMAÑO AL HACER SCROLL*/
+.scale{
+
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.5s ease-in-out;
+}
+
+.scale.scroll{
+    opacity: 1;
+    transform: scale(1);
+
+}
+
+
+
+
+
+/**************************************************************************************************
+**************************** ETIQUETAS PROPIAS DEL HTML ************************************/
+body{
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    background-color: var(--fondo-body);
+    grid-template-rows: auto 1fr auto;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif
+}
+
+header{
+
+    height: auto;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    background: url("../assets/img/presentacion2.png")bottom / cover no-repeat;
+    box-shadow: 1px 5px 7px 2px var(--box-shadow);
+
+   
+}
+
+
+
+main{
+
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 150px;
+
+    
+}
+
+
+a{
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+h1{
+    font-size: 2em;
+    margin-top: 0.8em;
+    color: #fff;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+h2{
+    text-align: center;
+    font-size: 1.5em;   
+}
+
+
+
+/********  ICONO ARRIBA, PARA SUBIR HACIA ARRIBA HACIENDO CLICK SOBRE EL   *************/
+
+.icono-top{
+    position: fixed;
+    bottom: 100px;
+    right: 50px;
+    height: 40px;
+    width: auto;
+    transition: all .3s ease;
+    cursor: pointer;
+    color: #fff;
+}
+
+
+
+
+.icono-top:hover{
+    transform: translateY(-5px)
+   
+}
+
+
+
+/************************************************************************************************
+*************************************** DENTRO DEL HEADER   *****************************************************
+******************************************************************************************************/
+
+.logoEmpresa img{
+    height: 80px;
+    width: 80px;
+    margin-top: 15px;
+    border-radius: 50px;
+}
+
+/********************* NAV-BAR *******************/
+
+.navbar{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;   
+    width: 100%;
+    z-index: 10000;
+    
+}
+
+.links-navbar{
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    text-align: center;
+    width: 80%;
+}
+
+
+.links-navbar a{
+    
+    color: #fff;
+    padding: 5px;
+    font-weight: bold;
+    font-size: 1em;
+    width: 20%;
+    background-color: var(--fondo-contenedor);
+    border: 2px solid #000;
+    border-radius: 10px;
+    box-shadow: 2px 1px 1px 2px var(--box-shadow);
+    
+}
+
+.navbar a:hover{
+       
+    transform: scale(1.20);
+    box-shadow: 1px 5px 7px 2px var(--box-shadow);
+}
+
+/****************** RESALTAR LA PÁGINA EN LA QUE SE ENCUENTRA EL USUARIO*/
+
+.links-navbar a.activo{
+    color: #000 ;
+    transform: scale(1.20);
+    box-shadow: 1px 5px 7px 2px var(--box-shadow);
+}
+
+
+
+
+/**********************************************************************************************
+**************************************  SECTION (ESTILOS GENERALES) ***************************************
+***************************************************************************************/
+
+.section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 70px;
+    font-size: 0.6em;
+}
+
+
+
+
+/***********************************************************************************************
+***********************************************************************************************************
+************************** PÁGINA INDEX ****************************************************************
+********************************************************************************************************
+*********************************************************************************************************/
+
+
+
+/*PRESENTACION*/
+
+.presentacion{
+    font-size: 0.8em;
+    width: 70%;
+    margin: 50px auto 100px;
+    
+
+}
+
+
+/******************* SECCION DE LOS CONTENEDORES CON DESPLEGABLES *********************/
+
+.flex1{
+    display: flex;
+    justify-content: center;
+    width: 80%;    
+    margin: 0 auto 100px;
+
+      
+}
+
+.contenedorServicios{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 100px;
+    width: 80%;
+}
+
+.containerServicio{  
+    max-width: 300px;
+    height: 280px;
+    margin-bottom: 40px;
+    border-radius: 10px;
+    box-shadow: 1px 7px 10px 2px var(--box-shadow);
+    transition: all 0.5s ease-in-out;
+    transform: translateY(50px);
+    opacity: 0;
+
+}
+
+/*SCROLL*/
+
+
+.containerServicio.scroll{
+    transform: translateY(0);
+    opacity: 1;
+
+
+}
+
+/********** DENTRO DEL CONTENEDOR DE LOS PLEGABLES: ************/
+
+.container-titulo{
+
+    height: 300px;    
+    padding: 10px 10px;
+    border:1px solid #fff;  
+
+}
+
+.container-titulo h3{
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+
+
+/*CONTENIDO DE LOS SERVICIOS*/
+
+.contenido-servicios{
+    height: auto;   
+    width: 90%;
+    padding: 15px;
+    margin-left: 15px;
+    background-color: var(--fondo-contenedor) ;
+    
+}
+
+
+/*FONDO DE LOS CONTENEDORES PLEGABLES*/
+
+.fondo-img1{
+    background: url(../assets/img/img-index/fondo-contenido1.png)bottom / cover no-repeat;
+}
+
+.fondo-img2{
+    background: url(../assets/img/img-index/fondo-contenido2.png)bottom / cover no-repeat;
+}
+
+.fondo-img3{
+    background: url(../assets/img/img-index/fondo-contenido.3.png)bottom / cover no-repeat;
+}
+
+.fondo-img4{
+    background: url(../assets/img/img-index/fondo-contenido4.png)bottom / cover no-repeat;
+}
+
+
+/********************* ICONOS DENTRO De la seccion 1 **********/
+
+.iconos-proyectos{
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 50px;
+    
+  
+
+}
+
+.iconos-proyectos img{
+
+    background-color: #fff;
+    width: 30px;
+    padding: 5px;
+    box-shadow: 1px 7px 10px 2px #000;
+
+    
+
+}
+
+
+.iconos-proyectos img:hover{
+    transform: scale(1.50);
+
+}
+
+
+
+
+
+/******************* SEGUNDO SECTION ************************************/
+
+
+.flex2 {
+    display: flex;
+    justify-content: center;
+    width: 70%;
+    flex-wrap: wrap;
+    gap: 150px;
+    margin: 0 auto;   
+    
+    
+}
+
+
+.proyectos-container{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 300px;
+    height: 400px;
+    padding: 10px;
+    background-color:  var(--fondo-contenedor);
+    border: 1.5px solid #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .3s ease;
+    box-shadow: 1px 7px 10px 2px var(--box-shadow);
+}
+
+
+.proyectos-container:hover{
+    transform: scale(1.20);
+    z-index: 3;
+    box-shadow: 1px 7px 10px 2px #000;
+    
+}
+
+.proyectos-container img{
+    width: 80%;
+    height: 90%;
+}
+
+
+
+/********************** SECTION 3 /MODELOS PAGINAS WEBS PORTADAS********************************************
+**********************************************************************/
+
+
+
+.flex3{
+    
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-items: center;
+    width: 90%;
+    gap: 100px 30px;
+    
+   
+}
+
+.contenedor-img{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5px 5px;
+    width: 180px;
+    height: 250px;
+    box-shadow: 15px 10px 20px 2px var(--box-shadow);
+    border-radius: 10px;
+    
+}
+
+.contenedor-img img{
+    width: 100%;
+    height: 450px;
+    border: 1.5px solid #000;
+    border-radius: 5px;
+    object-fit: fill;
+
+}
+
+.contenedor-img h3{
+    margin-bottom: 0;
+    padding: 3px;
+}
+
+
+
+.contenedor-img:hover{
+    cursor: pointer;
+    transform: scale(1.4);
+    border: 1.3px solid #000;
+    background-color: var(--fondo-contenedor);
+    z-index: 100;
+
+}  
+
+
+
+
+/************************* SECTION 4 DEL INDEX EQUIPO DE PROGRAMADORES ******************************/
+.equipo-programadores{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 0 auto;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: var(--fondo-contenedor);
+    box-shadow: 10px 12px 25px var(--box-shadow);
+}
+
+.equipo-programadores h3{
+    margin-bottom: 0;
+    font-weight: bold;
+    font-size: 2em;
+}
+
+.equipo-programadores h4{
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+
+
+
+/****************************************************************************************************
+***************************   CONTACTO / CON MAPA DINAMICO  *****************************************
+*****************************************************************************/
+.container-ubicacion{
+    width: 100%;
+    margin-top: 200px;
+}
+
+.ubicacion{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 120px auto;
+    padding: 20px;
+    border: 1px solid #000;
+    box-shadow: 10px 12px 25px var(--box-shadow);
+    border-radius: 10px;
+    background-color:  var(--fondo-contenedor) ;
+
+    
+}
+
+.map{
+
+    height: 250px;
+    width: 90%;
+    border: 1px solid #000;
+    border-radius: 10px;
+
+}
+
+.info-mapa{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px;
+    
+}
+
+
+.bolder{
+    font-weight: bold;
+}
+
+
+
+
+/****************************************************************************************************
+****************************FORMULARIOS / CONTACTO Y PRESUPUESTO **************************************
+******************************************************************************************************
+***************************************************************************/
+.container-form{
+    margin-top: 250px;
+    width: 100%;
+}
+
+.formulario-container{
+    display: flex;
+    flex-direction: column;
+    gap:80px;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 58px auto;
+    padding: 40px;
+    border: 1px solid #000;
+    border-radius: 10px;
+    background:  var(--fondo-contenedor);
+    box-shadow: 10px 12px 25px var(--box-shadow);
+
+}
+
+.form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width:70%;
+    font-size: 0.8em;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+
+}
+
+.form h2{
+    margin-top: 0;
+
+}
+
+/******************FORMULARIO  -  DATOS DE CONTACTO ******* ****/
+
+
+
+.input-contenedor{
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.input-contenedor input{
+    padding: 5px;
+    border:none;
+    border-bottom: 1px solid #000;
+    background-color: transparent;
+    color: #000;
+}
+
+input:focus{
+    background-color: #fff;
+}
+
+
+.negrita{
+    font-weight: bold;
+}
+
+.button-contenedor{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width:100%;
+
+}
+
+.button-contenedor button{
+    padding: 5px 10px;
+    background-color:  var(--fondo-body);
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.button-contenedor button:hover{
+    
+    transform: translateY(-5px);
+    border: 2px solid #000;
+}
+
+.invalido{
+    border-bottom: red;
+}
+
+
+.error{
+    color: red;
+    font-weight: bold;
+}
+
+
+/*******************************************************************************************************
+******************************FORMULARIO -- PRESUPUESTO************************************/
+
+#producto, #plazo, .extras input, #condicionesLegales{
+    cursor: pointer;
+
+}
+
+
+.inputPresupuesto{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.extras{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    
+}
+
+
+.precio{
+    
+    border: 1px solid #000;
+    background-color: #fff;
+    font-size: 1.3em;
+    font-weight: bold;
+    height: 25px;
+    width: 250px;
+    align-items: center;
+    color: #000;
+
+}
+
+
+.condiciones-legales{
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap:10px;
+}
+
+
+
+
+/*************************************************************************************************
+*************************PRESUPUESTO QUE SE MUESTRA AL SELECCIONAR PRODUCTO********************
+******************************************************************************************/
+
+/**************** CONTENEDORES PRINCIPALES Y TITULO DENTRO DEL PRESUPUESTO A MOSTRAR*******/
+.presupuestoContainer.visible{
+    
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0 auto;
+}
+
+
+.presupuestoContainer{
+    display: none;
+}
+
+.presupuestoContainer h3{
+    font-size: 2em;
+}
+
+.contenedorPresupuesto{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/********* ESTILOS PARA CADA UNO DE LOS ELEMENTOS QUE SE VAN A IR MOSTRANDO ********/
+
+.productoPresupuesto{
+    display: flex;
+    justify-content: space-between;
+}
+
+.entregaPresupuesto{
+    margin-bottom: 10px;
+
+}
+
+
+.descuentoPresupuesto, .productoDescPresupuesto, .sumaExtras{
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+}
+.descuentoPresupuesto{
+    border-bottom: 1px solid #000;
+    padding: 15px;
+    margin-right: -15px;
+}
+
+.productoDescPresupuesto{
+    margin-top: 10px;
+    
+}
+
+.extrasPresupuesto, .precioFinal{
+    display: flex;
+    justify-content: space-between;
+}
+
+.nombreExtras, .precioExtras{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.sumaExtras{
+    border-top: 1px solid #000;
+    margin-top: 10px;
+}
+
+
+
+
+
+
+/*****************************************************************************************************
+**************************PÁGINA DE GALERIA **********************************/
+
+.container-galeria{
+    width: 100%;
+    margin-top: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+
+
+}
+
+.contenedor-galeria{
+    border-radius: 5px;
+    box-shadow: 10px 12px 55px var(--box-shadow);
+    padding: 30px;
+    
+    
+}
+
+
+
+.image{
+    height: 10rem;
+    width: 12rem;
+    margin: 1.2rem;
+    border: 1px solid #000;
+    object-fit: fill;
+
+}
+
+
+
+
+/****************************************************************************************************
+*********************************  FOOTER  *******************/
+
+footer{
+    
+    background-color: var(--fondo-contenedor);
+    height:auto;
+    width:100%;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.8em;
+    gap:30px;
+    padding:8px;   
+    margin-top: 100px;
+    box-shadow: 1px -5px 28px var(--box-shadow);
+    
+}
+
+/*********** LAS REDES SOCIALES DEL FOOTER  ***************/
+
+.redes-sociales{
+    display:flex;
+    width:80%;
+    gap: 50px;
+
+}
+
+.logo{
+   
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 4px;  
+    transition: all .3s ease;
+    cursor: pointer;
+    
+
+
+}
+
+.logo:hover{
+    transform: translateY(-5px);
+    
+}
+
+
+.logo a img{
+    height: 30px;
+    width:30px;
+    border-radius: 10px;    
+
+}
+
+
+
+/************** INFORMACION DEL FOOTER DE LOS DATOS DE LA EMPRESA***********/
+
+.info-footer{
+    text-align: center;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;  
+
+}
+
+
+
